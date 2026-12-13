@@ -14,7 +14,7 @@ Step through the presets with the arrow buttons or pick one from the color-swatc
 ## Features
 
 - Apply 33 preset colors to the selected objects and their shapes.
-- Step through the presets with the `<--` and `-->` buttons.
+- Step through the presets with the arrow buttons.
 - Pick a preset from the color-swatch dropdown between the arrows; it stays in sync with the arrows.
 - See the RGB value of the current color.
 - Disable the color override on the selected objects and their shapes.

@@ -3,7 +3,7 @@
 import maya.cmds as cmds
 
 from . import core, styles
-from .constants import PREDEFINED_COLORS, TOOL_AUTHOR, TOOL_NAME, TOOL_VERSION, WINDOW_NAME
+from .constants import PREDEFINED_COLORS, TOOL_AUTHOR, TOOL_DATE, TOOL_NAME, TOOL_VERSION, WINDOW_NAME
 
 
 class ColorPicker:
@@ -38,23 +38,23 @@ class ColorPicker:
             WINDOW_NAME,
             title="{} V{}".format(TOOL_NAME, TOOL_VERSION),
             widthHeight=(260, 180),
-            sizeable=True,
+            sizeable=False,
         )
         cmds.columnLayout(adjustableColumn=True, columnOffset=("both", 12))
         cmds.separator(style="none", height=12)
         cmds.rowLayout(numberOfColumns=2, adjustableColumn=1, columnWidth2=(190, 46))
-        styles.tag(cmds.text(label=TOOL_NAME, annotation=TOOL_AUTHOR, align="left"), "appName")
+        styles.tag(cmds.text(label=TOOL_NAME, annotation="{} | {}".format(TOOL_AUTHOR, TOOL_DATE), align="left"), "appName")
         styles.tag(cmds.text(label="V{}".format(TOOL_VERSION), align="right"), "hint")
         cmds.setParent("..")
         cmds.separator(style="none", height=12)
         styles.tag(cmds.text(label="SELECT A COLOR", align="left"), "sectionLabel")
         cmds.separator(style="none", height=4)
-        cmds.rowLayout(numberOfColumns=3, adjustableColumn=2, columnWidth3=(48, 140, 48))
-        cmds.button(label="<--", width=44, height=28, command=lambda *args: self.change_color("left"))
-        self.color_menu = cmds.optionMenu(width=136, height=28, changeCommand=self.select_from_menu)
+        cmds.rowLayout(numberOfColumns=3, adjustableColumn=2, columnWidth3=(44, 132, 44), generalSpacing=8)
+        left_button = cmds.button(label="", annotation="Previous color", width=44, height=28, command=lambda *args: self.change_color("left"))
+        self.color_menu = cmds.optionMenu(width=132, height=28, changeCommand=self.select_from_menu)
         for _ in PREDEFINED_COLORS:
             cmds.menuItem(label=" ", parent=self.color_menu)
-        cmds.button(label="-->", width=44, height=28, command=lambda *args: self.change_color("right"))
+        right_button = cmds.button(label="", annotation="Next color", width=44, height=28, command=lambda *args: self.change_color("right"))
         cmds.setParent("..")
         cmds.separator(style="none", height=12)
         rgb = PREDEFINED_COLORS[self.color_index][1]
@@ -63,6 +63,7 @@ class ColorPicker:
         cmds.button(label="Disable override", height=28, command=lambda *args: core.disable_override())
         cmds.separator(style="none", height=16)
         styles.apply(window)
+        styles.set_arrow_icons(left_button, right_button)
         styles.set_swatches(self.color_menu, [color for _, color in PREDEFINED_COLORS])
         cmds.showWindow(window)
         return window

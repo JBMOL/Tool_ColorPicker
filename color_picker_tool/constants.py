@@ -2,6 +2,7 @@
 
 TOOL_NAME = "Color Picker"
 TOOL_VERSION = "0.8"
+TOOL_DATE = "13-12-2026"
 TOOL_AUTHOR = "JaimeBM ~ https://github.com/JBMOL"
 WINDOW_NAME = "arrowColorWindow"
 

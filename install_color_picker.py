@@ -12,6 +12,7 @@ import maya.mel as mel
 PACKAGE_NAME = "color_picker_tool"
 LAUNCHER_NAME = "ColorPicker_Launcher.py"
 ICON_NAME = "colorPicker.png"
+ARROW_ICON_NAME = "arrow.png"
 PACKAGE_MARKER = '"""Color Picker for Autodesk Maya."""'
 LAUNCHER_MARKER = '"""Launcher for Color Picker."""'
 SHELF_ANNOTATION = "Open Color Picker"
@@ -37,10 +38,10 @@ def _install_files():
     scripts_dir = os.path.normpath(cmds.internalVar(userScriptDir=True))
     source_package = os.path.join(source_dir, PACKAGE_NAME)
     source_launcher = os.path.join(source_dir, LAUNCHER_NAME)
-    source_icon = os.path.join(source_package, "icons", ICON_NAME)
+    source_icon_dir = os.path.join(source_package, "icons")
     if (
         not os.path.isfile(source_launcher)
-        or not os.path.isfile(source_icon)
+        or not all(os.path.isfile(os.path.join(source_icon_dir, name)) for name in (ICON_NAME, ARROW_ICON_NAME))
         or not all(os.path.isfile(os.path.join(source_package, name)) for name in PACKAGE_FILES)
     ):
         raise RuntimeError(
@@ -62,7 +63,8 @@ def _install_files():
     _copy_file(source_launcher, destination_launcher)
     destination_icon_dir = os.path.join(destination_package, "icons")
     os.makedirs(destination_icon_dir, exist_ok=True)
-    _copy_file(source_icon, os.path.join(destination_icon_dir, ICON_NAME))
+    for name in (ICON_NAME, ARROW_ICON_NAME):
+        _copy_file(os.path.join(source_icon_dir, name), os.path.join(destination_icon_dir, name))
 
     if scripts_dir in sys.path:
         sys.path.remove(scripts_dir)
